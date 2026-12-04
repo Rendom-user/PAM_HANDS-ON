@@ -16,30 +16,32 @@ Proyek Kotlin/JVM untuk 3 latihan praktikum Pertemuan 1 — Kotlin Dasar (IF25-2
 2. Tunggu proses Gradle sync selesai.
 3. Buka file `Latihan.kt` pada modul yang ingin dikerjakan, lengkapi bagian `TODO`.
 4. Klik ikon ▶️ di sebelah `fun main()` untuk menjalankan.
-5. Jika stuck, bandingkan dengan `Solusi.kt` pada modul `-solusi` yang berpasangan.
+5. Lihat output pada panel **Run**. Ketiga latihan berjalan sebagai program konsol.
 
-Setiap latihan adalah modul Gradle terpisah, jadi latihan yang belum selesai (belum bisa di-compile) **tidak akan mengganggu** latihan atau solusi lain.
+Setiap latihan adalah modul Gradle terpisah. Konfigurasi menggunakan Kotlin 2.4.20, Gradle 9.5.1, dan JBR 25.
 
 ## Daftar Latihan
 
-### 1. `handson1-latihan` / `handson1-solusi` — Variabel, Fungsi & String Template
+### 1. `handson1-latihan` — Variabel, Fungsi & String Template
 Lengkapi `describeProfile()` yang mencetak deskripsi profil menggunakan string template, default parameter, dan penanganan nilai `Int?` yang mungkin null.
 
 - **Konsep:** `val`/`var`, string template (`$var`, `${expr}`), default parameter, named argument, safe call (`?.`), elvis operator (`?:`).
 
-### 2. `handson2-latihan` / `handson2-solusi` — Control Flow dengan `when` Expression
+### 2. `handson2-latihan` — Control Flow dengan `when` Expression
 Lengkapi `gradeOf()` yang mengklasifikasikan nilai ujian (0-100) menjadi huruf mutu A-E menggunakan `when` sebagai **expression** dalam single-expression function.
 
 - **Catatan:** sebelum dilengkapi, fungsi ini memanggil `TODO()` — kode tetap **bisa di-compile**, tapi akan melempar `NotImplementedError` saat dijalankan.
 - **Konsep:** `when` sebagai expression, range (`in 90..100`), single-expression function (`fun ... = ...`).
 
-### 3. `handson3-latihan` / `handson3-solusi` — Loops, Ranges & Null Safety
+### 3. `handson3-latihan` — Loops, Ranges & Null Safety
 Lengkapi `ScoreBoard` agar bisa menyaring skor valid (membuang `null`) yang memenuhi batas kelulusan, lalu cetak bilangan ganjil menggunakan range ber-`step`.
 
 - **Catatan:** file `Latihan.kt` di modul ini **sengaja tidak bisa di-compile** sebelum kamu melengkapi TODO — itu bagian dari latihan.
 - **Konsep:** `filterNotNull()`, `filter`, `sortedDescending()`, range dengan `step`, class dengan constructor property.
 
 ## Troubleshooting
+
+Bukti hasil menjalankan ketiga latihan di Android Studio tersedia di folder `assets`: [profil](assets/01-profil.png), [nilai](assets/02-nilai.png), dan [skor](assets/03-skor.png).
 
 | Error | Penyebab | Solusi |
 |---|---|---|

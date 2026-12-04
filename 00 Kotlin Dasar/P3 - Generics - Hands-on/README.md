@@ -15,29 +15,31 @@ Proyek Kotlin/JVM untuk 3 latihan praktikum Pertemuan 3 track **Kotlin Dasar** (
 2. Tunggu proses Gradle sync selesai.
 3. Buka file `Latihan.kt` pada modul yang ingin dikerjakan, lengkapi bagian `TODO`.
 4. Klik ikon ▶️ di sebelah `fun main()` untuk menjalankan.
-5. Jika stuck, bandingkan dengan `Solusi.kt` pada modul `-solusi` yang berpasangan.
+5. Lihat hasil di panel **Run**. Ketiga latihan adalah program konsol.
 
-Setiap latihan adalah modul Gradle terpisah, jadi latihan yang belum selesai (belum bisa di-compile) **tidak akan mengganggu** latihan atau solusi lain.
+Setiap latihan adalah modul Gradle terpisah. Proyek dikonfigurasi dengan Kotlin 2.4.20, Gradle 9.5.1, dan JBR 25. Ketiga latihan berhasil di-build dan dijalankan.
 
 ## Daftar Latihan
 
-### 1. `handson1-latihan` / `handson1-solusi` — Generic Class `Box<T>`
+### 1. `handson1-latihan` — Generic Class `Box<T>`
 Lengkapi class generik `Box<T>` dengan fungsi `map<R>(transform: (T) -> R): Box<R>` yang mentransformasikan isi Box menjadi Box baru bertipe berbeda.
 
 - **Konsep:** generic class, type parameter, type inference.
 
-### 2. `handson2-latihan` / `handson2-solusi` — Bounded Type Parameter
+### 2. `handson2-latihan` — Bounded Type Parameter
 Implementasikan `findMax` generik yang mencari nilai terbesar dari sebuah `List<T>`, dengan constraint `T : Comparable<T>` agar elemen bisa dibandingkan.
 
 - **Konsep:** bounded type parameter (upper bound), `Comparable<T>`.
 
-### 3. `handson3-latihan` / `handson3-solusi` — Variance (`out`)
+### 3. `handson3-latihan` — Variance (`out`)
 Tandai `Container<T>` dengan modifier variance yang tepat agar `Container<Cat>` bisa dianggap sebagai `Container<Animal>`.
 
-- **Catatan:** file `Latihan.kt` di modul ini **sengaja tidak bisa di-compile** sebelum kamu melengkapi TODO — itu bagian dari latihan.
+- **Catatan:** latihan sudah dilengkapi dan berhasil di-compile.
 - **Konsep:** declaration-site variance, covariance (`out`), subtyping generic.
 
 ## Troubleshooting
+
+Bukti hasil Android Studio: [Box](assets/p3-01.png), [nilai maksimum](assets/p3-02.png), dan [variance](assets/p3-03.png).
 
 | Error | Penyebab | Solusi |
 |---|---|---|

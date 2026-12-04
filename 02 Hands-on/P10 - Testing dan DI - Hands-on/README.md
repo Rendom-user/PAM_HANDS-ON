@@ -12,15 +12,18 @@ Proyek KMP + Compose Multiplatform untuk latihan unit testing dan Koin DI. Karen
 
 Buka folder ini di Android Studio dan pilih konfigurasi `composeApp` untuk menjalankan layar petunjuk pada Android. Di desktop, jalankan `./gradlew :composeApp:run`.
 
-Jalankan unit test JVM/Desktop melalui terminal:
+Jalankan unit test JVM/Desktop dan coverage melalui terminal:
 
 ```powershell
 .\gradlew.bat :composeApp:desktopTest
+.\gradlew.bat :composeApp:koverHtmlReport
 ```
 
 ## Hasil verifikasi
 
-- `:composeApp:desktopTest` — berhasil; semua test `commonTest` berjalan di target JVM.
+- `:composeApp:desktopTest` — berhasil; **5 test lulus** (Counter 3, SessionLogger 1, Koin 1).
+- Coverage dengan Kover 0.9.8 — **15,5% line coverage (15 dari 97 baris)** untuk seluruh kode aplikasi yang terinstrumentasi. Angka total mencakup layar Compose dan kode platform yang tidak seluruhnya menjadi sasaran tiga unit test ini.
+- Laporan HTML lokal: `composeApp/build/reports/kover/html/index.html`.
 - `:composeApp:assembleDebug` — berhasil.
 - Aplikasi Android — berhasil dipasang dan dibuka pada emulator; layar menampilkan menu tiga latihan.
 - iOS tidak diuji dari Windows karena build/run memerlukan macOS dan Xcode. Target iOS device dan simulator Apple Silicon tetap ada; target simulator Intel (`iosX64`) tidak disertakan karena dependency Compose yang digunakan tidak menerbitkan artifact untuk target tersebut.

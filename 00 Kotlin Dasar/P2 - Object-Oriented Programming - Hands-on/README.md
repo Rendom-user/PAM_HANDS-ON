@@ -13,7 +13,7 @@ Proyek Kotlin/JVM untuk 3 latihan praktikum materi **Kotlin Dasar — Object-Ori
 
 1. Buka folder **"P2 - Object-Oriented Programming - Hands-on"** ini (di dalam `Kotlin Dasar/`) di Android Studio (`File > Open`) sebagai proyek Gradle terpisah.
 2. Tunggu proses Gradle sync selesai.
-3. Buka file `Latihan.kt` pada modul yang ingin dikerjakan, lengkapi bagian `TODO`.
+3. Buka file `Latihan.kt` pada modul yang ingin dijalankan.
 4. Klik ikon ▶️ di sebelah `fun main()` untuk menjalankan.
 5. Lihat hasil di panel **Run**. Ketiga latihan adalah program konsol.
 
@@ -37,9 +37,23 @@ Modelkan hasil pemanggilan network sebagai `sealed class NetworkResult` dengan 3
 - **Catatan:** latihan sudah dilengkapi dan berhasil di-compile.
 - **Konsep:** `sealed class`, `object` sebagai singleton, `when` exhaustive tanpa `else`.
 
-## Troubleshooting
+## Bukti Hasil
 
-Bukti hasil Android Studio: [kendaraan](assets/p2-01.png), [gaji](assets/p2-02.png), dan [status jaringan](assets/p2-03.png).
+Ketiga latihan berhasil dijalankan di Android Studio sebagai program konsol.
+
+### Latihan 1 — Kendaraan
+
+![Hasil kendaraan](assets/p2-01.png)
+
+### Latihan 2 — Gaji
+
+![Hasil gaji](assets/p2-02.png)
+
+### Latihan 3 — Status jaringan
+
+![Hasil status jaringan](assets/p2-03.png)
+
+## Troubleshooting
 
 | Error | Penyebab | Solusi |
 |---|---|---|

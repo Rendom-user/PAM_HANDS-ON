@@ -14,7 +14,7 @@ Proyek Kotlin/JVM untuk 3 latihan praktikum Pertemuan 1 — Kotlin Dasar (IF25-2
 
 1. Buka folder **"P1 - Introduction to Kotlin - Hands-on"** ini di Android Studio (`File > Open`) sebagai proyek Gradle terpisah.
 2. Tunggu proses Gradle sync selesai.
-3. Buka file `Latihan.kt` pada modul yang ingin dikerjakan, lengkapi bagian `TODO`.
+3. Buka file `Latihan.kt` pada modul yang ingin dijalankan.
 4. Klik ikon ▶️ di sebelah `fun main()` untuk menjalankan.
 5. Lihat output pada panel **Run**. Ketiga latihan berjalan sebagai program konsol.
 
@@ -30,18 +30,32 @@ Lengkapi `describeProfile()` yang mencetak deskripsi profil menggunakan string t
 ### 2. `handson2-latihan` — Control Flow dengan `when` Expression
 Lengkapi `gradeOf()` yang mengklasifikasikan nilai ujian (0-100) menjadi huruf mutu A-E menggunakan `when` sebagai **expression** dalam single-expression function.
 
-- **Catatan:** sebelum dilengkapi, fungsi ini memanggil `TODO()` — kode tetap **bisa di-compile**, tapi akan melempar `NotImplementedError` saat dijalankan.
+- **Status:** latihan telah dilengkapi dan dijalankan.
 - **Konsep:** `when` sebagai expression, range (`in 90..100`), single-expression function (`fun ... = ...`).
 
 ### 3. `handson3-latihan` — Loops, Ranges & Null Safety
 Lengkapi `ScoreBoard` agar bisa menyaring skor valid (membuang `null`) yang memenuhi batas kelulusan, lalu cetak bilangan ganjil menggunakan range ber-`step`.
 
-- **Catatan:** file `Latihan.kt` di modul ini **sengaja tidak bisa di-compile** sebelum kamu melengkapi TODO — itu bagian dari latihan.
+- **Status:** latihan telah dilengkapi dan dijalankan.
 - **Konsep:** `filterNotNull()`, `filter`, `sortedDescending()`, range dengan `step`, class dengan constructor property.
 
-## Troubleshooting
+## Bukti Hasil
 
-Bukti hasil menjalankan ketiga latihan di Android Studio tersedia di folder `assets`: [profil](assets/01-profil.png), [nilai](assets/02-nilai.png), dan [skor](assets/03-skor.png).
+Ketiga latihan berhasil dijalankan di Android Studio sebagai program konsol.
+
+### Latihan 1 — Profil
+
+![Hasil latihan profil](assets/01-profil.png)
+
+### Latihan 2 — Nilai
+
+![Hasil klasifikasi nilai](assets/02-nilai.png)
+
+### Latihan 3 — Skor dan bilangan ganjil
+
+![Hasil skor dan bilangan ganjil](assets/03-skor.png)
+
+## Troubleshooting
 
 | Error | Penyebab | Solusi |
 |---|---|---|

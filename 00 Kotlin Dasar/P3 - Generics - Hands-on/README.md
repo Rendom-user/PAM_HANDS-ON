@@ -13,7 +13,7 @@ Proyek Kotlin/JVM untuk 3 latihan praktikum Pertemuan 3 track **Kotlin Dasar** (
 
 1. Buka folder **"P3 - Generics - Hands-on"** ini di Android Studio (`File > Open`) sebagai proyek Gradle terpisah.
 2. Tunggu proses Gradle sync selesai.
-3. Buka file `Latihan.kt` pada modul yang ingin dikerjakan, lengkapi bagian `TODO`.
+3. Buka file `Latihan.kt` pada modul yang ingin dijalankan.
 4. Klik ikon ▶️ di sebelah `fun main()` untuk menjalankan.
 5. Lihat hasil di panel **Run**. Ketiga latihan adalah program konsol.
 
@@ -37,9 +37,23 @@ Tandai `Container<T>` dengan modifier variance yang tepat agar `Container<Cat>` 
 - **Catatan:** latihan sudah dilengkapi dan berhasil di-compile.
 - **Konsep:** declaration-site variance, covariance (`out`), subtyping generic.
 
-## Troubleshooting
+## Bukti Hasil
 
-Bukti hasil Android Studio: [Box](assets/p3-01.png), [nilai maksimum](assets/p3-02.png), dan [variance](assets/p3-03.png).
+Ketiga latihan berhasil dijalankan di Android Studio sebagai program konsol.
+
+### Latihan 1 — Box
+
+![Hasil generic Box](assets/p3-01.png)
+
+### Latihan 2 — Nilai maksimum
+
+![Hasil pencarian nilai maksimum](assets/p3-02.png)
+
+### Latihan 3 — Variance
+
+![Hasil variance](assets/p3-03.png)
+
+## Troubleshooting
 
 | Error | Penyebab | Solusi |
 |---|---|---|

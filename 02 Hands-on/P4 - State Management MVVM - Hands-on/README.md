@@ -21,8 +21,10 @@ Sesuai CPMK0501 (indikator: *mampu mengelola state dan menerapkan MVVM pattern*)
    - **Android** — pilih configuration `composeApp`, pilih emulator/device, klik ▶️ (atau `./gradlew :composeApp:installDebug`).
    - **Desktop** — jalankan `./gradlew :composeApp:run` dari terminal.
    - **iOS** *(khusus Mac + Xcode)* — proyek ini **tidak menyertakan** folder `iosApp/`. Buat proyek baru lewat [kmp.jetbrains.com](https://kmp.jetbrains.com), lalu salin isi `composeApp/src/` dari folder ini.
-3. Di `App.kt` ada menu untuk berpindah antara Latihan 1-3 dan Solusi 1-3 (state sederhana, bukan Navigation Component — itu materi Pertemuan 5).
-4. Buka file di `composeApp/src/commonMain/kotlin/.../latihan/`, lengkapi bagian `TODO`, jalankan ulang untuk melihat hasilnya. Bandingkan dengan `solusi/` yang berpasangan jika stuck.
+3. Di `App.kt` ada menu untuk berpindah antara Latihan 1–3 (state sederhana, bukan Navigation Component — itu materi Pertemuan 5).
+4. Pilih latihan di menu aplikasi. Form menerima input nama dan email; counter dan todo dapat dicoba melalui tombol yang tersedia.
+
+Konfigurasi Windows menggunakan Gradle 9.5.1 dan JBR 25. Target iOS dikonfigurasi pada macOS; menjalankan iOS memerlukan Mac, Xcode, dan proyek iOS host.
 
 ## Daftar Latihan
 
@@ -39,10 +41,12 @@ Buat `LabeledTextField` yang **stateless** (state-nya di-hoist ke parent `Regist
 ### 3. `Handson3TodoApp.kt` — Todo App dengan ViewModel (MVVM)
 Implementasikan `TodoViewModel` (Model: `Todo`/`TodoUiState`, ViewModel: `MutableStateFlow` private + `StateFlow` public, View: Compose UI dengan `collectAsState()`), lengkap dengan fungsi tambah todo dan toggle status selesai.
 
-- **Catatan:** UI-nya sengaja belum menampilkan form/list apa pun sebelum semua TODO di `TodoViewModel` dan Composable-nya dilengkapi.
+- **Catatan:** input, daftar tugas, dan checkbox sudah diimplementasikan. ViewModel mempertahankan state saat perubahan konfigurasi Android selama proses aplikasi tetap hidup.
 - **Konsep:** MVVM (Model-View-ViewModel), `ViewModel`, `MutableStateFlow`/`StateFlow`, `viewModel { }` composable factory, `LazyColumn`, `Checkbox`.
 
 ## Troubleshooting
+
+Form Compose perlu meneruskan nilai terkini ke `value` dan memperbarui state melalui `onValueChange`. `remember` mempertahankan state saat recomposition, tetapi tidak dengan sendirinya mempertahankannya saat Activity dibuat ulang karena rotasi; `rememberSaveable` atau ViewModel dapat digunakan sesuai kebutuhan.
 
 Diambil langsung dari slide P4 hal. 32:
 

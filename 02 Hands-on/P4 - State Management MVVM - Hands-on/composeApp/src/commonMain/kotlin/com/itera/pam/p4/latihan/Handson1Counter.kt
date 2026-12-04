@@ -8,6 +8,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -27,7 +31,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun Handson1Screen() {
     // TODO: Deklarasikan state untuk count
-    // var count by remember { mutableStateOf(0) }
+    var count by rememberSaveable { mutableIntStateOf(0) }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -36,16 +40,16 @@ fun Handson1Screen() {
     ) {
         Text("Latihan 1: Counter App dengan State")
 
-        // TODO: Tampilkan nilai count, contoh: Text("Count: $count")
+        Text("Count: $count")
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { /* TODO: decrement, jangan sampai < 0 */ }) {
+            Button(onClick = { count-- }, enabled = count > 0) {
                 Text("-")
             }
-            Button(onClick = { /* TODO: increment */ }) {
+            Button(onClick = { count++ }) {
                 Text("+")
             }
-            Button(onClick = { /* TODO: reset ke 0 */ }) {
+            Button(onClick = { count = 0 }) {
                 Text("Reset")
             }
         }

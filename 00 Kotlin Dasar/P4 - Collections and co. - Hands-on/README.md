@@ -15,14 +15,18 @@ Proyek Kotlin/JVM untuk 3 latihan praktikum Pertemuan 4 Kotlin Dasar (IF25-22017
 2. Tunggu proses Gradle sync selesai.
 3. Buka file `Latihan.kt` pada modul yang ingin dikerjakan, lengkapi bagian `TODO`.
 4. Klik ikon ▶️ di sebelah `fun main()` untuk menjalankan.
-5. Jika stuck, bandingkan dengan `Solusi.kt` pada modul `-solusi` yang berpasangan.
+5. Lihat hasil di panel **Run**.
+
+Latihan 1 telah dikerjakan dan diverifikasi; latihan 2 dan 3 belum dikerjakan. Build latihan 1 saja dengan `./gradlew :handson1-latihan:build`.
 
 Setiap latihan adalah modul Gradle terpisah, jadi latihan yang belum selesai (belum bisa di-compile) **tidak akan mengganggu** latihan atau solusi lain.
 
 ## Daftar Latihan
 
-### 1. `handson1-latihan` / `handson1-solusi` — Transformasi Collection
+### 1. `handson1-latihan` — Transformasi Collection
 Dari daftar `Product` (nama, harga, stok), hasilkan daftar **nama** produk yang harganya di atas threshold tertentu, terurut dari yang termurah.
+
+Hasil untuk ambang Rp100.000: `[Webcam HD, Keyboard Mechanical, Monitor 24 inch]`.
 
 - **Konsep:** `filter`, `sortedBy`, `map`.
 

@@ -1,4 +1,4 @@
-package com.itera.pam.p11
+package com.itera.pam.p10
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

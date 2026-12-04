@@ -1,4 +1,4 @@
-rootProject.name = "handson-p11-testing-di"
+rootProject.name = "handson-p10-testing-di"
 
 pluginManagement {
     repositories {

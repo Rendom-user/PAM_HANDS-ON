@@ -1,55 +1,34 @@
-# Hands-on Pertemuan 11 — Testing dan Dependency Injection
+# Hands-on Pertemuan 10 — Testing dan Dependency Injection
 
-Proyek Kotlin Multiplatform (KMP) + Compose Multiplatform untuk 3 latihan praktikum Pertemuan 11 (IF25-22017 — Pengembangan Aplikasi Mobile, ITERA), struktur sama seperti `P1 - Pengenalan MK dan Setup Environment - Hands-on/`.
+Proyek KMP + Compose Multiplatform untuk latihan unit testing dan Koin DI. Karena materi utamanya pengujian, pekerjaan inti berada di `composeApp/src/commonTest/`; layar Compose hanya memberi petunjuk file latihan.
 
-Belum ada slide untuk pertemuan ini, jadi materi & latihan di sini diturunkan langsung dari RPS (Minggu 11, CPMK0502): *"Mahasiswa menulis test dan setup DI"* — Bahan Kajian: Unit Testing, UI Testing, Koin DI, Test Doubles, Debugging.
+## Latihan
 
-**Perbedaan penting dari pertemuan lain:** karena topiknya testing, latihan sungguhannya berupa **file test** (`@Test` di `composeApp/src/commonTest/`), bukan layar Compose. Layar-layar di `App.kt` hanya instruksional, mengarahkan ke file test yang harus dikerjakan.
+1. **Unit test Counter** — pola Arrange-Act-Assert untuk `increment`, batas bawah `decrement`, dan `reset`.
+2. **Test double waktu** — `FakeClockProvider` mendelegasikan `TimeSource` ke `TestTimeSource`, sehingga durasi sesi dapat diuji secara deterministik.
+3. **Koin DI** — pastikan `Counter` dan `SessionLogger` dapat di-resolve dari `appModule` memakai `KoinTest`.
 
-## Capaian Pembelajaran
+## Menjalankan
 
-- Menulis unit test dengan `kotlin.test` mengikuti pola Arrange-Act-Assert
-- Memahami dan membuat *test double* (fake) untuk dependency yang non-deterministik (waktu, network, dsb.)
-- Menyusun dan memverifikasi modul dependency injection dengan Koin
-- Memahami mengapa kode yang bergantung pada Koin/DI lebih mudah diuji dibanding kode yang membuat dependency-nya sendiri secara langsung
+Buka folder ini di Android Studio dan pilih konfigurasi `composeApp` untuk menjalankan layar petunjuk pada Android. Di desktop, jalankan `./gradlew :composeApp:run`.
 
-## Cara Menjalankan
+Jalankan unit test JVM/Desktop melalui terminal:
 
-1. Buka folder **"P11 - Testing dan DI - Hands-on"** ini di Android Studio (`File > Open`), tunggu Gradle sync selesai.
-2. Untuk melihat layar instruksional (opsional): jalankan seperti biasa — **Android** (configuration `composeApp`) atau **Desktop** (`./gradlew :composeApp:run`).
-3. Untuk mengerjakan latihan sungguhannya: buka file test di `composeApp/src/commonTest/kotlin/com/itera/pam/p11/latihan/`, lengkapi bagian `TODO`.
-4. Jalankan test lewat IDE (klik ikon ▶️ di sebelah nama class/fungsi test) atau dari terminal: `./gradlew :composeApp:desktopTest` (menjalankan test commonTest lewat target desktop/JVM — paling cepat, tidak perlu emulator).
-5. Bandingkan dengan versi lengkap di `composeApp/src/commonTest/kotlin/com/itera/pam/p11/solusi/` jika stuck.
+```powershell
+.\gradlew.bat :composeApp:desktopTest
+```
 
-## Daftar Latihan
+## Hasil verifikasi
 
-### 1. `CounterTest.kt` — Unit Test Dasar (Arrange-Act-Assert)
-Uji `Counter.increment()` / `decrement()` (minimum 0) / `reset()` menggunakan `kotlin.test.assertEquals`.
+- `:composeApp:desktopTest` — berhasil; semua test `commonTest` berjalan di target JVM.
+- `:composeApp:assembleDebug` — berhasil.
+- Aplikasi Android — berhasil dipasang dan dibuka pada emulator; layar menampilkan menu tiga latihan.
+- iOS tidak diuji dari Windows karena build/run memerlukan macOS dan Xcode. Target iOS device dan simulator Apple Silicon tetap ada; target simulator Intel (`iosX64`) tidak disertakan karena dependency Compose yang digunakan tidak menerbitkan artifact untuk target tersebut.
 
-- **Konsep:** pola AAA (Arrange-Act-Assert), `kotlin.test`, unit test tanpa dependency eksternal.
+## Bukti Android
 
-### 2. `SessionLoggerTest.kt` — Test Double (Fake ClockProvider)
-Lengkapi `FakeClockProvider` yang mendelegasikan ke `TestTimeSource` (jam palsu bawaan `kotlin.time`), lalu gunakan untuk menguji `SessionLogger` secara deterministik — tanpa test double, test berbasis waktu asli akan flaky.
+![Menu Hands-on P10 di emulator Android](bukti-p10-menu.png)
 
-- **Catatan:** class `FakeClockProvider` di file latihan sengaja tidak lengkap (tidak meng-implement `ClockProvider` sepenuhnya) sampai delegasi `TimeSource by source` ditambahkan — modul ini **tidak akan compile** sebelum TODO 1 selesai.
-- **Konsep:** test double / fake, `TestTimeSource`, Kotlin interface delegation (`by`).
+## Konfigurasi proyek
 
-### 3. `KoinModuleTest.kt` — Koin DI Module
-Verifikasi bahwa `appModule` (di `composeApp/src/commonMain/kotlin/.../di/AppModule.kt`) bisa di-resolve Koin dengan benar, menggunakan `KoinTest` + `by inject<T>()`.
-
-- **Konsep:** Koin `module { }`, `startKoin`/`stopKoin`, `KoinTest`, dependency injection sebagai cara membuat kode mudah diuji.
-
-## Troubleshooting
-
-| Error | Penyebab | Solusi |
-|---|---|---|
-| Test lulus di lokal tapi kadang gagal di CI (flaky) | Test berbasis waktu asli (`TimeSource.Monotonic` sungguhan) yang hasilnya tidak presisi | Gunakan test double seperti `FakeClockProvider`/`TestTimeSource` (lihat Hands-on 2) |
-| `KoinAppAlreadyStartedException` | `startKoin { }` dipanggil dua kali tanpa `stopKoin()` di antaranya (mis. antar test class) | Pastikan `stopKoin()` selalu dipanggil di `@AfterTest` |
-| `NoBeanDefFoundException` / dependency `null` saat `inject()` | Modul yang berisi definisi dependency tsb belum didaftarkan lewat `modules(appModule)` | Pastikan `startKoin { modules(appModule) }` memuat semua modul yang dibutuhkan |
-| Kode di `commonTest` tidak bisa memanggil API Android/iOS tertentu | `commonTest` hanya boleh memakai API yang tersedia di SEMUA platform | Pindahkan kode platform-specific ke `androidUnitTest`/`iosTest`, atau abstraksikan lewat `expect`/`actual` |
-
-## Sumber Pustaka
-
-- [kotlin.test Documentation](https://kotlinlang.org/api/latest/kotlin.test/)
-- [Kotlin Multiplatform Testing](https://www.jetbrains.com/help/kotlin-multiplatform-dev/multiplatform-run-tests.html)
-- [Koin — Testing](https://insert-koin.io/docs/reference/koin-test/testing)
+Gradle wrapper dan versi toolchain diselaraskan dengan setup lokal: Gradle 9.5.1, AGP 9.1.1, Kotlin 2.4.20, Compose Multiplatform 1.12.1, dan compileSdk 37. Untuk kompatibilitas AGP 9 dengan plugin KMP yang dipakai proyek latihan ini, `android.builtInKotlin=false` dan `android.newDsl=false` disetel di `gradle.properties`.

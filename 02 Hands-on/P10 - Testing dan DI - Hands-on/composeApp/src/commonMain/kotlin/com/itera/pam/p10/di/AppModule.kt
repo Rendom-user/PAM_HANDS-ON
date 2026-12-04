@@ -1,9 +1,9 @@
-package com.itera.pam.p11.di
+package com.itera.pam.p10.di
 
-import com.itera.pam.p11.ClockProvider
-import com.itera.pam.p11.Counter
-import com.itera.pam.p11.RealClockProvider
-import com.itera.pam.p11.SessionLogger
+import com.itera.pam.p10.ClockProvider
+import com.itera.pam.p10.Counter
+import com.itera.pam.p10.RealClockProvider
+import com.itera.pam.p10.SessionLogger
 import org.koin.dsl.module
 
 // Modul Koin yang menyusun DI graph aplikasi ini. Lihat Hands-on 3

@@ -18,7 +18,6 @@ kotlin {
     }
 
     listOf(
-        iosX64(),
         iosArm64(),
         iosSimulatorArm64()
     ).forEach { iosTarget ->
@@ -62,11 +61,11 @@ kotlin {
 }
 
 android {
-    namespace = "com.itera.pam.p11"
+    namespace = "com.itera.pam.p10"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.itera.pam.p11"
+        applicationId = "com.itera.pam.p10"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
@@ -94,10 +93,10 @@ android {
 
 compose.desktop {
     application {
-        mainClass = "com.itera.pam.p11.MainKt"
+        mainClass = "com.itera.pam.p10.MainKt"
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "HandsOnP11"
+            packageName = "HandsOnP10"
             packageVersion = "1.0.0"
         }
     }

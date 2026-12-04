@@ -5,7 +5,7 @@
 
     <application
         android:allowBackup="true"
-        android:label="Hands-on P9"
+        android:label="Hands-on P8"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity

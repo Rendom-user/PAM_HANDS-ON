@@ -1,8 +1,8 @@
-# Hands-on Pertemuan 9 — Platform Specific Code & Dependency Injection
+# Hands-on Pertemuan 8 — Platform Specific Code & Dependency Injection
 
-Proyek Kotlin Multiplatform (KMP) + Compose Multiplatform untuk 3 latihan praktikum Pertemuan 9 (IF25-22017 — Pengembangan Aplikasi Mobile, ITERA), struktur sama seperti `P1 - Pengenalan MK dan Setup Environment - Hands-on/` (satu modul `composeApp` dengan `commonMain`/`androidMain`/`iosMain`/`desktopMain`).
+Proyek Kotlin Multiplatform (KMP) + Compose Multiplatform untuk 3 latihan praktikum Pertemuan 8 (IF25-22017 — Pengembangan Aplikasi Mobile, ITERA), struktur sama seperti `P1 - Pengenalan MK dan Setup Environment - Hands-on/` (satu modul `composeApp` dengan `commonMain`/`androidMain`/`iosMain`/`desktopMain`).
 
-Belum ada slide PDF untuk pertemuan ini — materi diturunkan langsung dari RPS Minggu 9 (Pertemuan 8 adalah UTS, jadi ini pertemuan pertama setelah UTS): *expect/actual Pattern, Platform APIs, Permissions, Dependency Injection dengan Koin*.
+Belum ada slide PDF untuk pertemuan ini — materi hands-on mengikuti starter yang tersedia: *expect/actual Pattern, Platform APIs, Permissions, Dependency Injection dengan Koin*.
 
 ## Capaian Pembelajaran
 
@@ -14,33 +14,47 @@ Belum ada slide PDF untuk pertemuan ini — materi diturunkan langsung dari RPS 
 ## Cara Menjalankan
 
 1. Pastikan Android Studio + Kotlin Multiplatform plugin sudah terinstall (lihat `P1 - Pengenalan MK dan Setup Environment - Hands-on/README.md` jika belum pernah setup).
-2. Buka folder **"P9 - Platform Specific Features - Hands-on"** ini di Android Studio (`File > Open`) sebagai proyek terpisah, tunggu Gradle sync selesai.
+2. Buka folder **"P8 - Platform Specific Features - Hands-on"** ini di Android Studio (`File > Open`) sebagai proyek terpisah, tunggu Gradle sync selesai.
 3. Pilih salah satu run configuration:
-   - **Android** — pilih configuration `composeApp`, pilih emulator/device, klik ▶️ (atau `./gradlew :composeApp:installDebug`). Uji Latihan 1 (getar) & Latihan 2 (izin kamera) di sini — keduanya butuh runtime Android untuk terasa nyata.
-   - **Desktop** — `./gradlew :composeApp:run`. Latihan 1 akan mencetak log "tidak mendukung getar" ke console (bukan bug — memang begitu perilaku desktop), Latihan 2 selalu menunjukkan izin "DIBERIKAN" (stub).
-   - **iOS** *(khusus Mac + Xcode)* — folder `iosApp/` tidak disertakan (lihat caveat yang sama di `P1 - Pengenalan MK dan Setup Environment - Hands-on/README.md`). Salin `composeApp/src/` dari sini ke proyek KMP baru dari [kmp.jetbrains.com](https://kmp.jetbrains.com) jika ingin mencoba di iOS.
-4. Buka menu di `App.kt` untuk berpindah antar Latihan 1-3 dan Solusi 1-3.
-5. Lengkapi TODO di `composeApp/src/commonMain/kotlin/.../latihan/`, lalu jalankan ulang.
+   - **Android** — pilih configuration `composeApp`, pilih emulator/device, klik ▶️ (atau `gradlew.bat :composeApp:installDebug`). Uji getar dan status izin di sini.
+   - **iOS** *(khusus Mac + Xcode)* — target iOS dikonfigurasi di Gradle; proyek ini tidak menyertakan folder `iosApp/`. Untuk aplikasi iOS, buka atau buat proyek host KMP/Xcode dan gunakan framework dari target iOS.
+   - **Desktop** — `gradlew.bat :composeApp:run`. Latihan getar menulis pesan no-op ke console; izin kamera memakai stub.
+4. Pilih Latihan 1-3 dari menu.
+5. Untuk izin kamera di Android, tombol memperbarui status; ubah izin lewat Settings aplikasi untuk melihat status berubah. Contoh ini hanya memeriksa izin, belum membuka kamera.
+
+## Hasil Uji Android
+
+- Build `:composeApp:assembleDebug` berhasil menggunakan Gradle 9.5.1 dan JDK 25.
+- APK dijalankan di emulator Android Medium Phone API 35.
+- Latihan 1 memanggil implementasi `actual` getar Android; emulator menjalankan alur tombol (haptic dapat berbeda di emulator).
+- Latihan 2 menunjukkan status aktual izin kamera Android.
+- Latihan 3 berhasil mengambil `GreetingRepository` dari Koin dan menampilkan greeting.
+
+![Menu P8](bukti-p8-menu.png)
+
+![Latihan 2 — status izin kamera](bukti-p8-permission.png)
+
+![Latihan 3 — greeting dari repository Koin](bukti-p8-koin.png)
 
 ## Daftar Latihan
 
 ### 1. `Handson1Vibrate.kt` — expect/actual Lanjutan: Getar Perangkat
-`vibrate()` sudah diimplementasikan penuh lewat expect/actual (Android: `Vibrator`/`VibratorManager`; iOS: `UIImpactFeedbackGenerator`; Desktop: no-op). Tugasmu hanya memanggilnya dari tombol.
+`vibrate()` dipanggil dari tombol dan implementasinya berbeda lewat expect/actual (Android: `Vibrator`/`VibratorManager`; iOS: `UIImpactFeedbackGenerator`; Desktop: no-op).
 
 - **Konsep:** `expect`/`actual` untuk API native yang benar-benar berbeda per platform (bukan cuma string seperti di Pertemuan 1).
 - **Simplifikasi:** Context Android diakses lewat `AndroidAppContext` (object global sederhana di-set dari `MainActivity`), bukan lewat DI — supaya contoh tetap fokus ke expect/actual. Pada aplikasi produksi sebaiknya pakai `Koin androidContext()` atau `expect class` dengan constructor injection.
 
 ### 2. `Handson2Permission.kt` — Permission Check (Platform-Aware)
-`hasCameraPermission()` memeriksa **izin asli** di Android (`ContextCompat.checkSelfPermission`), tapi hanya stub `true` di iOS/Desktop.
+`hasCameraPermission()` memeriksa **izin asli** di Android (`ContextCompat.checkSelfPermission`), tapi hanya stub `true` di iOS/Desktop. Tombol memperbarui status yang ditampilkan; permintaan izin runtime belum termasuk contoh ini.
 
 - **Konsep:** Perbedaan model permission antar platform — Android punya runtime permission yang eksplisit, sementara contoh ini menyederhanakan iOS/Desktop.
 - **Catatan:** Tombol "Simulasikan Minta Izin" sengaja tidak memanggil API request permission asli (`ActivityResultContracts`) supaya tetap sederhana.
 
 ### 3. `Handson3Di.kt` — Dependency Injection dengan Koin
-`initKoin()` dan `appModule` (mendaftarkan `GreetingRepository`) sudah disiapkan di `di/AppModule.kt` dan dipanggil dari setiap entry point platform. Tugasmu: ambil instance lewat `koinInject<GreetingRepository>()` dan tampilkan hasilnya.
+`initKoin()` dan `appModule` (mendaftarkan `GreetingRepository`) dipanggil dari setiap entry point platform. UI mengambil instance lewat `koinInject<GreetingRepository>()` dan menampilkan greeting.
 
 - **Konsep:** `module { single<T> { ... } }`, `startKoin`, `koinInject()` di Compose.
-- **Catatan implementasi:** berbeda dari pola "sengaja tidak bisa di-compile" di hands-on lain — di sini latihan yang belum selesai tetap **bisa di-compile** (hanya menampilkan teks placeholder), karena proyek KMP ini satu modul `composeApp` tunggal: kalau satu file gagal compile, seluruh app (termasuk menu dan solusi lain) ikut gagal.
+- **Versi:** Koin 4.2.2; seri ini mendukung Kotlin 2.x. [Catatan rilis resmi Koin](https://insert-koin.io/docs/support/releases/).
 
 ## Troubleshooting
 

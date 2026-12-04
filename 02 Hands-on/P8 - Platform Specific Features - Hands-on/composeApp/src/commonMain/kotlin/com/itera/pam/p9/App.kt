@@ -1,7 +1,8 @@
-package com.itera.pam.p9
+package com.itera.pam.p8
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -16,20 +17,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.itera.pam.p9.latihan.Handson1Screen
-import com.itera.pam.p9.latihan.Handson2Screen
-import com.itera.pam.p9.latihan.Handson3Screen
-import com.itera.pam.p9.solusi.Handson1ScreenSolusi
-import com.itera.pam.p9.solusi.Handson2ScreenSolusi
-import com.itera.pam.p9.solusi.Handson3ScreenSolusi
+import com.itera.pam.p8.latihan.Handson1Screen
+import com.itera.pam.p8.latihan.Handson2Screen
+import com.itera.pam.p8.latihan.Handson3Screen
 
 // Menu sederhana berbasis state (BUKAN Navigation Component — itu materi
 // Pertemuan 5) untuk berpindah antar layar latihan/solusi di hands-on ini.
 private enum class Screen(val label: String) {
     Menu("Menu"),
-    Latihan1("Latihan 1 - Getar (expect/actual)"), Solusi1("Solusi 1"),
-    Latihan2("Latihan 2 - Permission Check"), Solusi2("Solusi 2"),
-    Latihan3("Latihan 3 - Koin DI"), Solusi3("Solusi 3"),
+    Latihan1("Latihan 1 - Getar (expect/actual)"),
+    Latihan2("Latihan 2 - Permission Check"),
+    Latihan3("Latihan 3 - Koin DI"),
 }
 
 @Composable
@@ -38,30 +36,23 @@ fun App() {
         var screen by remember { mutableStateOf(Screen.Menu) }
 
         Surface(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp)
-                    .verticalScroll(rememberScrollState())
-            ) {
-                if (screen != Screen.Menu) {
-                    Button(onClick = { screen = Screen.Menu }) { Text("< Kembali ke Menu") }
-                }
-                when (screen) {
-                    Screen.Menu -> {
-                        Text("Hands-on Pertemuan 9")
+            if (screen == Screen.Menu) {
+                Column(modifier = Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState())) {
+                        Text("Hands-on Pertemuan 8")
                         Text("Platform Specific Code & Dependency Injection")
                         Screen.entries.filter { it != Screen.Menu }.forEach { s ->
-                            Button(onClick = { screen = s }) { Text(s.label) }
+                            Button(onClick = { screen = s }, modifier = Modifier.fillMaxWidth()) { Text(s.label) }
                         }
+                }
+            } else {
+                Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+                    Button(onClick = { screen = Screen.Menu }) { Text("< Kembali ke Menu") }
+                    when (screen) {
+                        Screen.Menu -> Unit
+                        Screen.Latihan1 -> Handson1Screen()
+                        Screen.Latihan2 -> Handson2Screen()
+                        Screen.Latihan3 -> Handson3Screen()
                     }
-
-                    Screen.Latihan1 -> Handson1Screen()
-                    Screen.Solusi1 -> Handson1ScreenSolusi()
-                    Screen.Latihan2 -> Handson2Screen()
-                    Screen.Solusi2 -> Handson2ScreenSolusi()
-                    Screen.Latihan3 -> Handson3Screen()
-                    Screen.Solusi3 -> Handson3ScreenSolusi()
                 }
             }
         }

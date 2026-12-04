@@ -1,9 +1,9 @@
-package com.itera.pam.p9
+package com.itera.pam.p8
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import com.itera.pam.p9.di.initKoin
+import com.itera.pam.p8.di.initKoin
 import org.koin.core.context.GlobalContext
 
 class MainActivity : ComponentActivity() {

@@ -17,7 +17,8 @@ kotlin {
         }
     }
 
-    listOf(
+    val isMac = System.getProperty("os.name").startsWith("Mac", ignoreCase = true)
+    if (isMac) listOf(
         iosX64(),
         iosArm64(),
         iosSimulatorArm64()
@@ -59,11 +60,11 @@ kotlin {
 }
 
 android {
-    namespace = "com.itera.pam.p9"
+    namespace = "com.itera.pam.p8"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.itera.pam.p9"
+        applicationId = "com.itera.pam.p8"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
@@ -91,10 +92,10 @@ android {
 
 compose.desktop {
     application {
-        mainClass = "com.itera.pam.p9.MainKt"
+        mainClass = "com.itera.pam.p8.MainKt"
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "HandsOnP9"
+            packageName = "HandsOnP8"
             packageVersion = "1.0.0"
         }
     }

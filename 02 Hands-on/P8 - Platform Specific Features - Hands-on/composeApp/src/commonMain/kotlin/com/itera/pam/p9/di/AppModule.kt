@@ -1,4 +1,4 @@
-package com.itera.pam.p9.di
+package com.itera.pam.p8.di
 
 import org.koin.core.context.startKoin
 import org.koin.dsl.module

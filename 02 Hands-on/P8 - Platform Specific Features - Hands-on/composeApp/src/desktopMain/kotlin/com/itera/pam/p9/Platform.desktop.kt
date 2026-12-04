@@ -1,4 +1,4 @@
-package com.itera.pam.p9
+package com.itera.pam.p8
 
 actual fun getPlatformName(): String = "Desktop JVM ${System.getProperty("java.version")}"
 

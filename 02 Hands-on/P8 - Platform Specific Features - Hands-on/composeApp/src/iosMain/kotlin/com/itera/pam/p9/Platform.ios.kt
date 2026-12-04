@@ -1,4 +1,4 @@
-package com.itera.pam.p9
+package com.itera.pam.p8
 
 import platform.UIKit.UIDevice
 import platform.UIKit.UIImpactFeedbackGenerator

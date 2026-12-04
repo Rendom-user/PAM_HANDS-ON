@@ -1,4 +1,4 @@
-rootProject.name = "handson-p9-platform-specific"
+rootProject.name = "handson-p8-platform-specific"
 
 pluginManagement {
     repositories {

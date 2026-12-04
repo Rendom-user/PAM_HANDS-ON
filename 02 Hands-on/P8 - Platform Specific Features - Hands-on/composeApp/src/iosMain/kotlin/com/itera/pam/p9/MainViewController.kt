@@ -1,7 +1,7 @@
-package com.itera.pam.p9
+package com.itera.pam.p8
 
 import androidx.compose.ui.window.ComposeUIViewController
-import com.itera.pam.p9.di.initKoin
+import com.itera.pam.p8.di.initKoin
 import org.koin.core.context.GlobalContext
 import platform.UIKit.UIViewController
 

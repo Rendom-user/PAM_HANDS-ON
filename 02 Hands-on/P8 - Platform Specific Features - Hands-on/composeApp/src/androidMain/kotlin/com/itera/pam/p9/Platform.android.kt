@@ -1,4 +1,4 @@
-package com.itera.pam.p9
+package com.itera.pam.p8
 
 import android.Manifest
 import android.content.Context
@@ -29,7 +29,12 @@ actual fun vibrate() {
         @Suppress("DEPRECATION")
         ctx.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
     }
-    vibrator.vibrate(VibrationEffect.createOneShot(200, VibrationEffect.DEFAULT_AMPLITUDE))
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        vibrator.vibrate(VibrationEffect.createOneShot(200, VibrationEffect.DEFAULT_AMPLITUDE))
+    } else {
+        @Suppress("DEPRECATION")
+        vibrator.vibrate(200)
+    }
 }
 
 actual fun hasCameraPermission(): Boolean {

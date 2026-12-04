@@ -58,6 +58,22 @@ Diambil langsung dari slide P4 hal. 32:
 | `collectAsState()` not found | Import `androidx.compose.runtime.collectAsState` |
 | `ViewModel` not found | Tambahkan dependency `org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose` (sudah ada di `composeApp/build.gradle.kts` proyek ini) |
 
+## Hasil Uji Android
+
+Build `:composeApp:assembleDebug` berhasil dan aplikasi terpasang pada emulator Android Medium Phone API 35 (4 Desember 2026). Uji interaksi yang diamati:
+
+- **Latihan 1:** tombol `+` mengubah counter dari 0 menjadi 1.
+- **Latihan 2:** mengetik pada field memperbarui teks preview secara langsung.
+- **Latihan 3:** item Todo berhasil ditambahkan dan tampil pada daftar.
+
+Screenshot bukti:
+
+![Latihan 1 — Counter berubah menjadi 1](bukti-p4-latihan-1-counter.png)
+
+![Latihan 2 — Form dan preview setelah input](bukti-p4-latihan-2-form.png)
+
+Catatan: screenshot Latihan 3 belum disimpan sebagai berkas; uji tambah Todo sudah diamati langsung pada emulator.
+
 ## Catatan: Tugas Praktikum Minggu 4 (terpisah dari hands-on ini)
 
 Ada **Tugas Praktikum Minggu 4** (bobot 4%, deadline sebelum Pertemuan 5): kembangkan "Profile App" dari tugas minggu lalu dengan (1) `ProfileViewModel` + `ProfileUiState` (MVVM), (2) fitur edit profile (form dengan state hoisting, save button), (3) dark mode toggle (state disimpan di ViewModel). Bonus +10% untuk dark mode theme yang smooth. Lihat slide `P4 - State Management MVVM.pdf` halaman 35-36 untuk rubrik penilaian lengkap.

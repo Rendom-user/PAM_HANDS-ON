@@ -1,11 +1,20 @@
 package com.itera.pam.p6.latihan
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 
 // Hands-on 3: Tampilkan Data di Compose dengan Loading/Error UI
 // Tugas: pakai UserListStateHolder (dari Handson2Repository.kt) untuk
@@ -15,24 +24,28 @@ import androidx.compose.ui.unit.dp
 // - Pesan error + tombol "Coba Lagi" (yang memanggil ulang load()) selagi
 //   UiState.Error
 //
-// CATATAN: fungsi ini sengaja belum menampilkan apa-apa selain placeholder —
-// lengkapi semua TODO di bawah supaya UI-nya berfungsi.
+// State Loading, Success, dan Error diambil dari UserListStateHolder.
 
 @Composable
 fun Handson3Screen() {
-    // TODO 1: buat state holder: val holder = remember { UserListStateHolder() }
-    // TODO 2: collect state-nya: val state by holder.state.collectAsState()
-    // TODO 3: panggil holder.load() sekali saat pertama kali screen ini muncul,
-    //         pakai: LaunchedEffect(Unit) { holder.load() }
-    // TODO 4: buat scope coroutine untuk tombol retry:
-    //         val scope = rememberCoroutineScope()
-    // TODO 5: buat `when (state)` yang menangani 3 kasus:
-    //         - UiState.Loading -> CircularProgressIndicator()
-    //         - UiState.Success -> LazyColumn { items(state.users) { user -> ... } }
-    //         - UiState.Error   -> Text(state.message) + Button("Coba Lagi") yang
-    //                              memanggil scope.launch { holder.load() }
+    val holder = remember { UserListStateHolder() }
+    val state by holder.state.collectAsState()
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(holder) { holder.load() }
 
-    Column(modifier = Modifier.padding(16.dp)) {
-        Text("Belum diimplementasikan — lengkapi TODO 1-5 di atas")
+    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+        Text("Hands-on 3: User List dari REST API")
+        Text("JSONPlaceholder · ${if (state is UiState.Success) (state as UiState.Success).users.size else 0} user")
+        when (val currentState = state) {
+            UiState.Loading -> {
+                CircularProgressIndicator()
+                Text("Memuat data user…")
+            }
+            is UiState.Success -> UserRows(currentState.users)
+            is UiState.Error -> {
+                Text("Gagal memuat data: ${currentState.message}")
+                Button(onClick = { scope.launch { holder.load() } }) { Text("Coba Lagi") }
+            }
+        }
     }
 }

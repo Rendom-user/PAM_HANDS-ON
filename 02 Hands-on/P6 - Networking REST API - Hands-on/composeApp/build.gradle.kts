@@ -18,7 +18,8 @@ kotlin {
         }
     }
 
-    listOf(
+    val isMac = System.getProperty("os.name").startsWith("Mac", ignoreCase = true)
+    if (isMac) listOf(
         iosX64(),
         iosArm64(),
         iosSimulatorArm64()
@@ -33,7 +34,6 @@ kotlin {
 
     sourceSets {
         val desktopMain by getting
-        val iosMain by getting
 
         androidMain.dependencies {
             implementation(compose.preview)
@@ -55,8 +55,11 @@ kotlin {
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.kotlinx.serialization.json)
         }
-        iosMain.dependencies {
-            implementation(libs.ktor.client.darwin)
+        if (isMac) {
+            val iosMain by getting
+            iosMain.dependencies {
+                implementation(libs.ktor.client.darwin)
+            }
         }
         desktopMain.dependencies {
             implementation(compose.desktop.currentOs)

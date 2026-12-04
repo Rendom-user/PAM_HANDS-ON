@@ -1,11 +1,25 @@
 package com.itera.pam.p6.latihan
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,19 +51,50 @@ class UserListStateHolder(
     val state: StateFlow<UiState> = _state.asStateFlow()
 
     suspend fun load() {
-        // TODO 1: set _state.value ke UiState.Loading sebelum mulai fetch
-        // TODO 2: panggil repository.getUsers() di dalam try-catch
-        // TODO 3: jika berhasil, set _state.value ke UiState.Success(users)
-        // TODO 4: jika gagal (catch Exception e), set _state.value ke
-        //         UiState.Error(e.message ?: "Terjadi kesalahan")
-        TODO("Lengkapi load(): Loading -> try fetch -> Success/Error")
+        _state.value = UiState.Loading
+        try {
+            _state.value = UiState.Success(repository.getUsers())
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (exception: Exception) {
+            _state.value = UiState.Error(exception.message ?: "Terjadi kesalahan")
+        }
     }
 }
 
 @Composable
 fun Handson2Screen() {
+    val holder = remember { UserListStateHolder() }
+    val state by holder.state.collectAsState()
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(holder) { holder.load() }
+
     Column(modifier = Modifier.padding(16.dp)) {
         Text("Hands-on 2: Repository Pattern & Loading State")
-        Text("Lengkapi TODO di UserListStateHolder.load(), lalu lihat Solusi 2 untuk contoh penggunaannya di Compose.")
+        when (val currentState = state) {
+            UiState.Loading -> CircularProgressIndicator()
+            is UiState.Success -> {
+                Text("Berhasil memuat ${currentState.users.size} user dari Repository")
+                UserRows(currentState.users)
+            }
+            is UiState.Error -> {
+                Text("Error: ${currentState.message}")
+                Button(onClick = { scope.launch { holder.load() } }) { Text("Coba Lagi") }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun UserRows(users: List<RemoteUser>) {
+    LazyColumn(modifier = Modifier.fillMaxSize()) {
+        items(users, key = { it.id }) { user ->
+            Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    Text(user.name)
+                    Text(user.email)
+                }
+            }
+        }
     }
 }

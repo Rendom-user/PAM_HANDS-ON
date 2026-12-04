@@ -19,10 +19,22 @@ Proyek KMP sungguhan seperti `P1 - Pengenalan MK dan Setup Environment - Hands-o
    - **Android** — pilih configuration `composeApp`, pilih emulator/device, klik ▶️. **Perlu koneksi internet aktif di emulator/device** (izin `INTERNET` sudah ditambahkan di `AndroidManifest.xml`).
    - **Desktop** — jalankan `./gradlew :composeApp:run` dari terminal.
    - **iOS** *(khusus Mac + Xcode)* — sama seperti `P1 - Pengenalan MK dan Setup Environment - Hands-on/`, folder `iosApp/` tidak disertakan; buat proyek baru via [kmp.jetbrains.com](https://kmp.jetbrains.com) lalu salin isi `composeApp/src/` dari sini.
-3. Di menu `App.kt`, pilih Latihan 1-3 atau Solusi 1-3.
-4. Buka file di `composeApp/src/commonMain/kotlin/.../latihan/`, lengkapi bagian `TODO`, lalu jalankan ulang.
+3. Di menu `App.kt`, pilih salah satu dari Latihan 1-3.
+4. Pastikan emulator/perangkat memiliki akses internet agar endpoint JSONPlaceholder dapat diakses.
 
 Seluruh latihan memanggil satu endpoint yang sama untuk konsistensi cerita: `https://jsonplaceholder.typicode.com/users` (fake REST API gratis, umum dipakai untuk belajar, tidak butuh API key).
+
+## Hasil Uji Android
+
+- Build `:composeApp:assembleDebug` berhasil dan aplikasi terpasang serta berjalan di emulator Android Medium Phone API 35.
+- Ketiga latihan berhasil dijalankan. Latihan 1 dan 3 menampilkan daftar pengguna dari JSONPlaceholder; latihan 2 memuat data melalui repository dan state `Loading`/`Success`.
+- Screenshot Latihan 1:
+
+  ![Latihan 1: GET users dari API](bukti-p6-get-users.png)
+
+- Screenshot Latihan 3:
+
+  ![Latihan 3: daftar pengguna](bukti-p6-user-list.png)
 
 ## Daftar Latihan
 
@@ -39,7 +51,7 @@ Lengkapi `UserListStateHolder.load()` agar mengubah `_state` menjadi `Loading` �
 ### 3. `Handson3UserListUi.kt` — Loading/Error UI
 Tampilkan `UiState` di Compose: `CircularProgressIndicator()` saat Loading, `LazyColumn` daftar user saat Success, pesan error + tombol "Coba Lagi" saat Error.
 
-- **Catatan:** fungsi ini sengaja belum menampilkan apa-apa selain placeholder sebelum semua TODO dilengkapi.
+- **Status:** daftar user ditampilkan bersama state loading dan error setelah data dari API diterima.
 - **Konsep:** `LaunchedEffect`, `collectAsState`, `rememberCoroutineScope`, smart-cast pada `sealed class`.
 
 ## Troubleshooting

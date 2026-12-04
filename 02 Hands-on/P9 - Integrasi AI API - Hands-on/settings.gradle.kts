@@ -1,4 +1,4 @@
-rootProject.name = "handson-p10-ai-integration"
+rootProject.name = "handson-p9-ai-integration"
 
 pluginManagement {
     repositories {

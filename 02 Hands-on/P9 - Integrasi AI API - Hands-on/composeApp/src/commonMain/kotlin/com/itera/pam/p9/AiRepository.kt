@@ -1,4 +1,4 @@
-package com.itera.pam.p10
+package com.itera.pam.p9
 
 // Kontrak bersama supaya UI (Composable) tidak peduli apakah jawaban AI
 // datang dari API sungguhan (RealAiRepository) atau data simulasi

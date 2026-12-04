@@ -19,7 +19,6 @@ kotlin {
     }
 
     listOf(
-        iosX64(),
         iosArm64(),
         iosSimulatorArm64()
     ).forEach { iosTarget ->
@@ -33,7 +32,7 @@ kotlin {
 
     sourceSets {
         val desktopMain by getting
-        val iosMain by getting
+        val iosMain by creating
 
         androidMain.dependencies {
             implementation(compose.preview)
@@ -67,11 +66,11 @@ kotlin {
 }
 
 android {
-    namespace = "com.itera.pam.p10"
+    namespace = "com.itera.pam.p9"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.itera.pam.p10"
+        applicationId = "com.itera.pam.p9"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
@@ -99,10 +98,10 @@ android {
 
 compose.desktop {
     application {
-        mainClass = "com.itera.pam.p10.MainKt"
+        mainClass = "com.itera.pam.p9.MainKt"
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "HandsOnP10"
+            packageName = "HandsOnP9"
             packageVersion = "1.0.0"
         }
     }

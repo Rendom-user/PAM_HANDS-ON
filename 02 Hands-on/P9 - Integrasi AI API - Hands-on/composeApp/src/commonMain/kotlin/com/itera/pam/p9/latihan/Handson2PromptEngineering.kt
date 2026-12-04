@@ -1,7 +1,9 @@
-package com.itera.pam.p10.latihan
+package com.itera.pam.p9.latihan
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -13,7 +15,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.itera.pam.p10.MockAiRepository
+import com.itera.pam.p9.MockAiRepository
 import kotlinx.coroutines.launch
 
 // Hands-on 2: Prompt Engineering — System Instruction
@@ -21,12 +23,8 @@ import kotlinx.coroutines.launch
 // pertanyaan pengguna, supaya gaya jawaban AI konsisten.
 
 fun buildPrompt(userInput: String): String {
-    // TODO 1: Buat systemInstruction, misalnya:
-    //   "Kamu adalah asisten yang menjawab singkat, maksimal 2 kalimat, dalam Bahasa Indonesia."
-    // TODO 2: Gabungkan systemInstruction + userInput jadi satu prompt lengkap
-    //         (mis. dipisah baris kosong), lalu return hasilnya.
-
-    return userInput // TODO: masih mengembalikan input mentah, belum ada instruksi sistem
+    val systemInstruction = "Kamu adalah asisten pemrograman. Jawab dalam Bahasa Indonesia, singkat maksimal 2 kalimat, dan gunakan contoh sederhana bila membantu."
+    return "$systemInstruction\n\nPertanyaan pengguna: ${userInput.trim()}"
 }
 
 private val mockRepository = MockAiRepository()
@@ -38,7 +36,7 @@ fun Handson2Screen() {
     var answer by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
 
-    Column(modifier = Modifier.padding(16.dp)) {
+    Column(modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState())) {
         Text("Hands-on 2: Prompt Engineering")
         OutlinedTextField(value = input, onValueChange = { input = it }, label = { Text("Pertanyaan") })
         Button(onClick = {

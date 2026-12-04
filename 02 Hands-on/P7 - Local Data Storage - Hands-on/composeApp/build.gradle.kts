@@ -18,7 +18,8 @@ kotlin {
         }
     }
 
-    listOf(
+    val isMac = System.getProperty("os.name").startsWith("Mac", ignoreCase = true)
+    if (isMac) listOf(
         iosX64(),
         iosArm64(),
         iosSimulatorArm64()
@@ -52,8 +53,11 @@ kotlin {
             implementation(libs.sqldelight.runtime)
             implementation(libs.sqldelight.coroutines)
         }
-        iosMain.dependencies {
-            implementation(libs.sqldelight.native.driver)
+        if (isMac) {
+            val iosMain by getting
+            iosMain.dependencies {
+                implementation(libs.sqldelight.native.driver)
+            }
         }
         desktopMain.dependencies {
             implementation(compose.desktop.currentOs)
